@@ -1,0 +1,40 @@
+{
+    "name": "Email-AI-Assistant",
+    "description": "AI powered Email Replier",
+    "version": "1.0",
+    "manifest_version": 3,
+    "action": {
+        "default_title":"AI Email Assistant",
+        "default_icon": "email.jpg"
+    },
+    "permissions": [
+        "storage",
+        "activeTab"
+    ],
+    "content_scripts": [
+        {
+            "js": [
+                "script.js"
+            ],
+            "matches": [
+                "*://mail.google.com/*"
+            ],
+            "css": [
+                "style.css"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "host_permissions": [
+        "http://localhost/*",
+        "*://mail.google.com/*"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["icons/*"],
+            "matches": [
+                "*://mail.google.com/*"
+            ]
+        }
+    ]
+}
